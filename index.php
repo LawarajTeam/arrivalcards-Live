@@ -191,9 +191,19 @@ include __DIR__ . '/includes/header.php'; ?>
                         <?php 
                         $flagCode = strtolower(getCountryCode2Letter($country['country_code']));
                         $flagPath = '/assets/images/flags/' . $flagCode . '.svg';
-                        // Always use img with fallback - browser will handle missing images faster
-                        echo '<img src="' . $flagPath . '" alt="' . e($country['country_name']) . ' flag" class="country-flag-img" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline-flex\'">';
-                        echo '<span class="country-code-flag" style="display:none" role="img" aria-label="' . e($country['country_name']) . ' country code">' . strtoupper($flagCode) . '</span>';
+                        // Only request flag files that exist; a missing file would 404 through PHP (slow, no-cache)
+                        static $flagFiles = null;
+                        if ($flagFiles === null) {
+                            $flagFiles = [];
+                            foreach (glob(__DIR__ . '/assets/images/flags/*.svg') ?: [] as $f) {
+                                $flagFiles[basename($f, '.svg')] = true;
+                            }
+                        }
+                        if (isset($flagFiles[$flagCode])) {
+                            echo '<img src="' . $flagPath . '" alt="' . e($country['country_name']) . ' flag" class="country-flag-img" width="32" height="32" loading="lazy" decoding="async">';
+                        } else {
+                            echo '<span class="country-code-flag" role="img" aria-label="' . e($country['country_name']) . ' country code">' . strtoupper($flagCode) . '</span>';
+                        }
                         ?>
                         <h3 class="country-name"><?php echo e($country['country_name']); ?></h3>
                     </div>
