@@ -75,7 +75,7 @@ This will verify:
 
 **Default Credentials:**
 - Username: `admin`
-- Password: `admin123`
+- Password: set your own strong password when creating the admin user
 - URL: `http://localhost/ArrivalCards/admin`
 
 ⚠️ **IMPORTANT**: Change the default password immediately after first login!
@@ -228,12 +228,12 @@ git push origin main
 
 ### Admin Login Not Working
 - Verify database has admin_users table
-- Default credentials: admin / admin123
+- Check the username and password set when the admin user was created
 - Check if session is working (session.save_path writable)
 - Try resetting password via SQL:
   ```sql
   UPDATE admin_users 
-  SET password = '$2y$10$YourNewBcryptHashHere' 
+  SET password = '<output of password_hash()>' 
   WHERE username = 'admin';
   ```
 
