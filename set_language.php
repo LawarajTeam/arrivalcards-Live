@@ -4,6 +4,13 @@
  * Sets the user's language preference and redirects back
  */
 
+// Harden the session cookie here: this script starts a session without loading config,
+// and the php_value settings in .htaccess only apply under mod_php.
+session_set_cookie_params([
+    'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+    'httponly' => true,
+    'samesite' => 'Lax'
+]);
 session_start();
 
 // Get requested language
