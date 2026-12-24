@@ -137,7 +137,7 @@ $recentContacts = $stmt->fetchAll();
         <div class="admin-section">
             <div class="section-header">
                 <h2>Recent Contact Submissions</h2>
-                <a href="<?php echo APP_URL; ?>/admin/contacts" class="btn btn-secondary">View All</a>
+                <a href="<?php echo APP_URL; ?>/superadmin/contacts" class="btn btn-secondary">View All</a>
             </div>
             
             <?php if (empty($recentContacts)): ?>
@@ -182,7 +182,7 @@ $recentContacts = $stmt->fetchAll();
         <div class="admin-section">
             <h2>Quick Actions</h2>
             <div class="action-grid">
-                <a href="<?php echo APP_URL; ?>/admin/analytics" class="action-card">
+                <a href="<?php echo APP_URL; ?>/superadmin/analytics" class="action-card">
                     <svg width="32" height="32" viewBox="0 0 20 20" fill="currentColor">
                         <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/>
                     </svg>
@@ -190,7 +190,7 @@ $recentContacts = $stmt->fetchAll();
                     <p>View detailed traffic reports and visitor insights</p>
                 </a>
                 
-                <a href="<?php echo APP_URL; ?>/admin/countries" class="action-card">
+                <a href="<?php echo APP_URL; ?>/superadmin/countries" class="action-card">
                     <svg width="32" height="32" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M12 1.586l-4 4v12.828l4-4V1.586zM3.707 3.293A1 1 0 002 4v10a1 1 0 00.293.707L6 18.414V5.586L3.707 3.293zM17.707 5.293L14 1.586v12.828l2.293 2.293A1 1 0 0018 16V6a1 1 0 00-.293-.707z" clip-rule="evenodd"/>
                     </svg>
@@ -198,7 +198,7 @@ $recentContacts = $stmt->fetchAll();
                     <p>Add, edit, or remove country information</p>
                 </a>
                 
-                <a href="<?php echo APP_URL; ?>/admin/contacts" class="action-card">
+                <a href="<?php echo APP_URL; ?>/superadmin/contacts" class="action-card">
                     <svg width="32" height="32" viewBox="0 0 20 20" fill="currentColor">
                         <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
                         <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
@@ -237,7 +237,7 @@ $recentContacts = $stmt->fetchAll();
         status_el.textContent = '';
         status_el.style.color = '';
 
-        fetch('<?php echo APP_URL; ?>/admin/generate_sitemap_cron.php', { method: 'GET', credentials: 'same-origin' })
+        fetch('<?php echo APP_URL; ?>/superadmin/generate_sitemap_cron.php', { method: 'GET', credentials: 'same-origin' })
             .then(r => r.text().then(text => ({ ok: r.ok, status: r.status, text })))
             .then(({ ok, status, text }) => {
                 try {

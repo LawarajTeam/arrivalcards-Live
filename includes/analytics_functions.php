@@ -11,7 +11,7 @@ function trackPageView($countryId = null, $pageTitle = null) {
     global $pdo;
     
     // Don't track admin pages or bot traffic
-    if (strpos($_SERVER['REQUEST_URI'], '/admin/') !== false) {
+    if (preg_match('#/(super)?admin/#', $_SERVER['REQUEST_URI'])) {
         return;
     }
     

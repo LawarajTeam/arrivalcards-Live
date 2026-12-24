@@ -287,7 +287,7 @@ function isAdminLoggedIn() {
  */
 function requireAdmin() {
     if (!isAdminLoggedIn()) {
-        header('Location: ' . APP_URL . '/admin/login.php');
+        header('Location: ' . APP_URL . '/superadmin/login.php');
         exit;
     }
 }

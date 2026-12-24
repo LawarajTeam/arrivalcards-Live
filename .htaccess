@@ -38,6 +38,12 @@ ErrorDocument 500 /error.php
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# Admin panel moved to /superadmin: redirect old /admin URLs (query string is kept)
+# GET/HEAD get a 301; other methods get a 308 so the method and body are preserved
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^admin(?:/(.*))?$ superadmin/$1 [L,R=301]
+RewriteRule ^admin(?:/(.*))?$ superadmin/$1 [L,R=308]
+
 # === Language-prefix URL routing (/en/country/us, /es/about, etc.) ===
 
 # /en/country/us -> country.php?lang=en&code=us

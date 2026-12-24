@@ -19,5 +19,5 @@ if (isset($_COOKIE[session_name()])) {
 }
 
 // Redirect to login page
-header('Location: ' . APP_URL . '/admin/login.php');
+header('Location: ' . APP_URL . '/superadmin/login.php');
 exit;

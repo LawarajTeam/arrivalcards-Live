@@ -17,7 +17,7 @@ if (isset($_GET['mark_read']) && is_numeric($_GET['mark_read'])) {
     $stmt->execute([$id]);
     logAdminAction('Marked contact as read', 'contact_submissions', $id);
     setFlashMessage('Contact marked as read.', 'success');
-    redirect(APP_URL . '/admin/contacts.php');
+    redirect(APP_URL . '/superadmin/contacts.php');
 }
 
 // Handle delete
@@ -27,7 +27,7 @@ if (isset($_GET['delete']) && is_numeric($_GET['delete'])) {
     $stmt->execute([$id]);
     logAdminAction('Deleted contact submission', 'contact_submissions', $id);
     setFlashMessage('Contact submission deleted.', 'success');
-    redirect(APP_URL . '/admin/contacts.php');
+    redirect(APP_URL . '/superadmin/contacts.php');
 }
 
 // Get all contact submissions

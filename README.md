@@ -76,7 +76,7 @@ This will verify:
 **Default Credentials:**
 - Username: `admin`
 - Password: set your own strong password when creating the admin user
-- URL: `http://localhost/ArrivalCards/admin`
+- URL: `http://localhost/ArrivalCards/superadmin`
 
 ⚠️ **IMPORTANT**: Change the default password immediately after first login!
 
@@ -98,7 +98,7 @@ For contact form emails to work:
 
 ```
 /ArrivalCards
-├── /admin              # Admin panel
+├── /superadmin         # Admin panel
 ├── /assets
 │   ├── /css           # Stylesheets
 │   ├── /js            # JavaScript files
