@@ -2,7 +2,7 @@
 /**
  * Sitemap Index Generator
  * Produces sitemap.xml (index) + sitemap-{lang}.xml per language
- * 0 2 * * * curl -s https://arrivalcards.com/admin/generate_sitemap_cron.php
+ * 0 2 * * * curl -s https://arrivalcards.com/superadmin/generate_sitemap_cron.php
  */
 
 set_time_limit(120);

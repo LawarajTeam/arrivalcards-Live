@@ -336,7 +336,7 @@ hr {
         resultsDiv.style.display = 'block';
         contentDiv.innerHTML = '<div style="padding: 1rem; background: #f3f4f6; border-radius: 4px; text-align: center;"><span style="font-size: 1.5rem;">⏳</span> Checking AdSense configuration...</div>';
         
-        fetch('<?php echo APP_URL; ?>/admin/verify_adsense.php')
+        fetch('<?php echo APP_URL; ?>/superadmin/verify_adsense.php')
             .then(response => response.json())
             .then(data => {
                 let html = '<div style="margin-top: 1rem;">';

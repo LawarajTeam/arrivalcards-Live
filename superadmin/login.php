@@ -8,7 +8,7 @@ require_once __DIR__ . '/../includes/functions.php';
 
 // Redirect if already logged in
 if (isAdminLoggedIn()) {
-    redirect(APP_URL . '/admin/');
+    redirect(APP_URL . '/superadmin/');
 }
 
 $error = '';
@@ -83,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Log the login
                 logAdminAction('Admin Login');
                 
-                redirect(APP_URL . '/admin/');
+                redirect(APP_URL . '/superadmin/');
             } else {
                 // Increment failed attempt counter
                 if ($attempts['count'] === 0) {

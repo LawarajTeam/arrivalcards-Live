@@ -12,14 +12,14 @@ requireAdmin();
 // Only accept POST requests to prevent CSRF via link/image attacks
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     setFlashMessage('Invalid request method.', 'error');
-    redirect(APP_URL . '/admin/countries.php');
+    redirect(APP_URL . '/superadmin/countries.php');
 }
 
 // Verify CSRF token
 $csrfToken = $_POST['csrf_token'] ?? '';
 if (!verifyCSRFToken($csrfToken)) {
     setFlashMessage('Invalid or expired security token. Please try again.', 'error');
-    redirect(APP_URL . '/admin/countries.php');
+    redirect(APP_URL . '/superadmin/countries.php');
 }
 
 if (isset($_POST['id']) && is_numeric($_POST['id'])) {
@@ -47,4 +47,4 @@ if (isset($_POST['id']) && is_numeric($_POST['id'])) {
     setFlashMessage('Invalid country ID.', 'error');
 }
 
-redirect(APP_URL . '/admin/countries.php');
+redirect(APP_URL . '/superadmin/countries.php');

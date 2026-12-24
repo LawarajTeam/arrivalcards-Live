@@ -19,7 +19,7 @@ Allow: /
 Crawl-delay: 1
 
 # Disallow admin areas and sensitive files
-Disallow: /admin/
+Disallow: /superadmin/
 Disallow: /includes/
 Disallow: /api/
 Disallow: /.git/

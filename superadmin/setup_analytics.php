@@ -125,7 +125,7 @@ try {
     
     echo "Next steps:\n";
     echo "1. Visit the Admin Analytics Dashboard:\n";
-    echo "   " . APP_URL . "/admin/analytics.php\n\n";
+    echo "   " . APP_URL . "/superadmin/analytics.php\n\n";
     echo "2. Analytics will start tracking automatically\n";
     echo "3. Check back in 24 hours for initial data\n\n";
     

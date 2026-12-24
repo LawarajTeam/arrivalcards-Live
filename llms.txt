@@ -1,0 +1,18 @@
+# Arrival Cards
+
+> Arrival Cards (arrivalcards.com) is a free reference for visa requirements, entry documentation and arrival cards by destination country, available in English, Spanish, Chinese, French, German, Italian and Arabic. Entry rules change, so confirm them with official government sources before travelling.
+
+## Pages
+
+- [Home](https://arrivalcards.com/): Search and browse visa and entry requirements by country and region
+- [Country guide example: United States](https://arrivalcards.com/en/country/us): Country pages follow https://arrivalcards.com/{language}/country/{two-letter country code}, with language one of en, es, zh, fr, de, it, ar
+- [Compare passports](https://arrivalcards.com/compare-passports): Compare passports side by side
+- [Best passports](https://arrivalcards.com/best-passports): Passport power rankings
+- [FAQ](https://arrivalcards.com/faq): Common questions about visas, eVisas, visa on arrival and travel documents
+- [About](https://arrivalcards.com/about): About Arrival Cards
+- [Contact](https://arrivalcards.com/contact): Contact the team
+- [Talk to a visa agent](https://arrivalcards.com/request-callback): Request a callback about a trip
+- [Report an error](https://arrivalcards.com/report-error): Report incorrect visa information
+- [Privacy policy](https://arrivalcards.com/privacy): How visitor data is handled
+- [Terms of service](https://arrivalcards.com/terms): Terms governing use of the site
+- [Sitemap](https://arrivalcards.com/sitemap.xml): Index of the per-language sitemaps
