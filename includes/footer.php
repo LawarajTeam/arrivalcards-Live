@@ -14,48 +14,52 @@
                     <a href="<?php echo APP_URL; ?>/terms">Terms</a>
                     <a href="<?php echo APP_URL; ?>/report-error">Report Error</a>
                 </nav>
-                <?php
-                $footerViewStats = ['today' => 0, 'total' => 0];
-                try {
-                    // Cached 60s: counting the whole page_views table on every page was a full scan
-                    $footerViewStats = cacheRemember('footer_view_stats', 60, function () use ($pdo) {
-                        $row = $pdo->query("
-                            SELECT COUNT(*) AS total_views,
-                                   SUM(viewed_at >= CURDATE() AND viewed_at < CURDATE() + INTERVAL 1 DAY) AS today_views
-                            FROM page_views
-                        ")->fetch();
-                        return [
-                            'today' => (int)($row['today_views'] ?? 0),
-                            'total' => (int)($row['total_views'] ?? 0),
-                        ];
-                    });
-                } catch (Exception $e) {}
-                ?>
-                <?php
-                require_once __DIR__ . '/analytics_functions.php';
-                recordVisitorHeartbeat();
-                $onlineNow = getOnlineVisitors();
-                ?>
                 <div class="footer-stats-inline">
-                    <?php if ($onlineNow !== null): ?>
-                    <span class="live-traffic" title="Visitors active in the last 5 minutes"><span class="live-dot" aria-hidden="true"></span><strong id="liveVisitorCount"><?php echo number_format($onlineNow); ?></strong> online now</span>
-                    <span class="fsep">·</span>
-                    <?php endif; ?>
                     <span><?php echo getCountryCount(); ?> countries</span>
-                    <span class="fsep">·</span>
-                    <span><?php echo number_format($footerViewStats['today']); ?> views today</span>
-                    <span class="fsep">·</span>
-                    <span><?php echo number_format($footerViewStats['total']); ?> all time</span>
                 </div>
             </div>
 
             <!-- Bottom row: disclaimer · copyright -->
             <div class="footer-bottom">
                 <span>⚠️ <?php echo e(t('footer_disclaimer')); ?></span>
-                <span class="footer-copy">&copy; <?php echo date('Y'); ?> Arrival Cards. All rights reserved. &nbsp;·&nbsp; A <a href="https://www.shmarlo.com" target="_blank" rel="noopener noreferrer">Shmarlo SDA Project</a></span>
+                <span class="footer-copy">&copy; <?php echo date('Y'); ?> Arrival Cards. All rights reserved.</span>
+            </div>
+
+            <!-- Bottom bar: version · traffic counter · project link -->
+            <?php
+            require_once __DIR__ . '/traffic_counter.php';
+            trafficTrackPageView();
+            $appVersion = defined('APP_VERSION') ? APP_VERSION : getenv('APP_VERSION');
+            $appVersion = ltrim(trim((string)$appVersion), 'vV') ?: '1.0.0';
+            ?>
+            <div class="footer-meta">
+                <span class="footer-version">v<?php echo e($appVersion); ?></span>
+                <div id="traffic-counter" data-url="<?php echo APP_URL; ?>/traffic/pulse" aria-live="polite">
+                    <span class="traffic-online">
+                        <span class="traffic-dot" aria-hidden="true"></span>
+                        <strong data-traffic="online">–</strong> online now
+                    </span>
+                    <span><strong data-traffic="visitors_today">–</strong> visitors today</span>
+                    <span><strong data-traffic="visits_today">–</strong> page views today</span>
+                    <span><strong data-traffic="visits_total">–</strong> total page views</span>
+                </div>
+                <a href="https://shmarlo.com" target="_blank" rel="noopener noreferrer">Shmarlo SDA Project</a>
             </div>
         </div>
     </footer>
+    <style>
+        .footer-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.25rem; margin-top: 0.45rem; font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+        .footer-meta a { color: rgba(255,255,255,0.7); text-decoration: none; }
+        .footer-meta a:hover { color: white; }
+        #traffic-counter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+        #traffic-counter strong { color: rgba(255,255,255,0.9); }
+        #traffic-counter .traffic-online { display: inline-flex; align-items: center; gap: 0.375rem; }
+        #traffic-counter .traffic-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+        #traffic-counter .traffic-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #4ade80; opacity: 0.75; animation: traffic-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite; }
+        @keyframes traffic-ping { 75%, 100% { transform: scale(2); opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) { #traffic-counter .traffic-dot::after { animation: none; } }
+    </style>
+    <script src="/assets/js/traffic-counter.js" defer></script>
     
     <!-- Floating Callback Button (hidden on the callback page itself) -->
     <?php if (basename($_SERVER['PHP_SELF']) !== 'request-callback.php'): ?>
@@ -68,23 +72,6 @@
         <span class="callback-fab-label">Talk to an Agent</span>
     </a>
     <?php endif; ?>
-
-    <!-- Realtime visitor counter: heartbeat + live count every 30s while the tab is visible -->
-    <script>
-    (function () {
-        var el = document.getElementById('liveVisitorCount');
-        if (!el) return;
-        function refresh() {
-            if (document.hidden) return;
-            fetch('<?php echo APP_URL; ?>/api/online.php', {cache: 'no-store', credentials: 'same-origin'})
-                .then(function (r) { return r.ok ? r.json() : null; })
-                .then(function (d) { if (d && d.success) el.textContent = d.online.toLocaleString(); })
-                .catch(function () {});
-        }
-        setInterval(refresh, 30000);
-        document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
-    })();
-    </script>
 
     <!-- JavaScript -->
     <script src="/assets/js/main.js" defer></script>
